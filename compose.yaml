@@ -17,6 +17,8 @@ services:
       - DAC_OVERRIDE
     security_opt:
       - no-new-privileges:true
+    tmpfs:
+      - /var/lib/frr:rw,nosuid,nodev,noexec,size=16777216,mode=0700,uid=100,gid=101
     volumes:
       - ./r1/daemons:/etc/frr/daemons:ro
       - ./r1/frr.conf:/etc/frr/frr.conf:ro
